@@ -1,0 +1,15 @@
+.vscode/**
+.vscode-test/**
+src/**
+out/**
+node_modules/**
+scripts/**
+.gitignore
+*.map
+*.ts
+!*.d.ts
+tsconfig.json
+esbuild.js
+.git/**
+CHANGELOG.md
+claude-brain-plan.md

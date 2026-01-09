@@ -1,0 +1,184 @@
+{
+  "name": "claude-brain",
+  "displayName": "Claude Brain",
+  "description": "Preserve your thoughts across Claude Code sessions. Quick capture notes, code snippets, and ideas with a simple keyboard shortcut.",
+  "version": "0.1.0",
+  "publisher": "drlamer",
+  "author": {
+    "name": "Dr. Lamer"
+  },
+  "license": "MIT",
+  "icon": "media/icon.png",
+  "galleryBanner": {
+    "color": "#1a1a2e",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/drlamer/claude-brain"
+  },
+  "bugs": {
+    "url": "https://github.com/drlamer/claude-brain/issues"
+  },
+  "homepage": "https://github.com/drlamer/claude-brain#readme",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Snippets",
+    "Other"
+  ],
+  "keywords": [
+    "claude",
+    "claude code",
+    "brain dump",
+    "notes",
+    "snippets",
+    "context",
+    "memory",
+    "ai assistant"
+  ],
+  "activationEvents": [],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "claudeBrain",
+          "title": "Claude Brain",
+          "icon": "media/icons/brain.svg"
+        }
+      ]
+    },
+    "views": {
+      "claudeBrain": [
+        {
+          "id": "claudeBrain.tree",
+          "name": "Notes"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "claudeBrain.instantCapture",
+        "title": "Claude Brain: Quick Capture"
+      },
+      {
+        "command": "claudeBrain.saveSelection",
+        "title": "Save to Claude Brain"
+      },
+      {
+        "command": "claudeBrain.injectSelection",
+        "title": "Inject to Claude"
+      },
+      {
+        "command": "claudeBrain.addFolder",
+        "title": "Add Folder",
+        "icon": "$(new-folder)"
+      },
+      {
+        "command": "claudeBrain.addNote",
+        "title": "Add Note",
+        "icon": "$(add)"
+      },
+      {
+        "command": "claudeBrain.inject",
+        "title": "Inject Selected Notes",
+        "icon": "$(arrow-up)"
+      },
+      {
+        "command": "claudeBrain.delete",
+        "title": "Delete",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "claudeBrain.refresh",
+        "title": "Refresh",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "claudeBrain.openNote",
+        "title": "Open Note"
+      },
+      {
+        "command": "claudeBrain.checkForUpdates",
+        "title": "Claude Brain: Check for Updates"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "claudeBrain.addNote",
+          "when": "view == claudeBrain.tree",
+          "group": "navigation@1"
+        },
+        {
+          "command": "claudeBrain.addFolder",
+          "when": "view == claudeBrain.tree",
+          "group": "navigation@2"
+        },
+        {
+          "command": "claudeBrain.inject",
+          "when": "view == claudeBrain.tree",
+          "group": "navigation@3"
+        },
+        {
+          "command": "claudeBrain.refresh",
+          "when": "view == claudeBrain.tree",
+          "group": "navigation@4"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "claudeBrain.inject",
+          "when": "view == claudeBrain.tree && viewItem == note",
+          "group": "inline"
+        },
+        {
+          "command": "claudeBrain.delete",
+          "when": "view == claudeBrain.tree",
+          "group": "7_modification"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "claudeBrain.saveSelection",
+          "when": "editorHasSelection",
+          "group": "claudeBrain@1"
+        },
+        {
+          "command": "claudeBrain.injectSelection",
+          "when": "editorHasSelection",
+          "group": "claudeBrain@2"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "claudeBrain.instantCapture",
+        "key": "ctrl+alt+b",
+        "mac": "cmd+alt+b"
+      },
+      {
+        "command": "claudeBrain.inject",
+        "key": "ctrl+shift+i",
+        "mac": "cmd+shift+i"
+      }
+    ]
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "build": "node esbuild.js --production",
+    "vscode:prepublish": "npm run build",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^20.x",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^2.x",
+    "esbuild": "^0.20.x",
+    "sharp": "^0.34.5",
+    "typescript": "^5.x"
+  }
+}
